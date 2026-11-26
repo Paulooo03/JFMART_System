@@ -7,6 +7,7 @@ Ordering and delivery system for Joyce Felice MiniMart (formerly LDL Grocery). H
 | Android app (client + courier) | `app/` | Kotlin, Jetpack Compose |
 | Server | `backend/` | Spring Boot, Kotlin, MariaDB/MySQL |
 | Admin website | `admin-web/` | HTML, CSS and JavaScript, served by the server |
+| Demand forecasting | `forecasting/` | Python (ARIMA), run by the server |
 
 The admin works in a web browser: with the server running, open <http://localhost:8080> and sign in as `admin`. See [The admin website](#the-admin-website).
 
@@ -15,6 +16,7 @@ The admin works in a web browser: with the server running, open <http://localhos
 - **Android Studio** (latest stable) with an emulator (Device Manager > Create Device, a recent Pixel is fine).
 - **MySQL or MariaDB.** XAMPP works: install it and use its MySQL.
 - **Git.**
+- **Python 3.12 or newer**, for the demand forecast on the admin website.
 - No separate JDK is needed. Android Studio ships one at `C:\Program Files\Android\Android Studio\jbr`.
 
 ## 1. Get the code
@@ -24,10 +26,10 @@ git clone https://github.com/Paulooo03/JFMART_System.git
 cd JFMART_System
 ```
 
-The admin website is on the branch `admin-web` until it is merged into `main`. If it is not in `main` yet, switch to it:
+The admin website and the forecast are on the branch `forecasting` until it is merged into `main`. If they are not in `main` yet, switch to it:
 
 ```powershell
-git checkout admin-web
+git checkout forecasting
 ```
 
 Open the **project root** in Android Studio. It builds the app. Wait for the Gradle sync to finish.
@@ -67,6 +69,30 @@ cd backend
 - It is ready when you see `Started JfMartApplicationKt`. The progress bar staying at about 85% is normal.
 - The admin and courier accounts (`admin` and `courier`) are created on the first start from the two passwords above. Changing the variables later does not change those passwords.
 - A new `JWT_SECRET` on every start signs everyone out, which is fine for development.
+
+### Set up forecasting (once)
+
+From the project root:
+
+```powershell
+cd forecasting
+```
+
+```powershell
+python -m venv .venv
+```
+
+```powershell
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+To check it, run the tests (they take a minute or so):
+
+```powershell
+.venv\Scripts\python.exe -m unittest -v
+```
+
+The server finds this folder by itself when started from `backend/`. Only if you keep it elsewhere, set `$env:FORECAST_DIR` (the folder) or `$env:FORECAST_PYTHON` (the full path of `python.exe`) before `bootRun`. Everything else in the system works without Python.
 
 ## 4. Run the app
 
@@ -108,6 +134,7 @@ Start the server (step 3), then open <http://localhost:8080> in a browser. Sign 
 | Deliveries | See all deliveries, give waiting orders a delivery date, reschedule |
 | Invoices & payments | Enter the sales invoice number, record payments, filter by client, status or overdue |
 | Records | Pick a client to see their order history, invoices and payments, and download everything as an Excel file |
+| Forecast (**Open forecast** on the dashboard) | See the demand expected in the next four weeks, how accurate it is, import past sales, download a CSV |
 
 ### Check that the admin site works
 
@@ -121,6 +148,15 @@ With the server running and an emulator set up (step 4), go through this once:
 6. **Invoices:** set the sales invoice number and record a payment. A payment above the balance should be refused.
 7. **Records:** pick the client and download the Excel file.
 8. Sign up a client named `<b>test</b>`. The site must show it exactly as typed, not in bold.
+
+### Check that the forecast works
+
+1. On the dashboard, click **Open forecast**. With **Sample data** selected, click **Load sample data**, then **Update forecast**. The page shows a table, a chart and the accuracy of each product, and says the data is synthetic.
+2. Click **Download CSV**.
+3. Switch to **Real orders**, click **Import history** and choose `forecasting/example-history.csv`. Click **Update forecast**. The two "Test Import" products use ARIMA.
+4. Click **Remove imported history**, so the test products do not stay in the real forecast.
+
+The sample data is invented. How the forecast works, the import file format and its limitations are in [docs/forecasting.md](docs/forecasting.md).
 
 Notes:
 - The admin site only talks to the server's `/api` addresses, and the login token is kept for the browser tab only.
@@ -140,6 +176,10 @@ Notes:
 | Server fails with "Connection refused" | MySQL is not running. Start it in XAMPP. |
 | Server fails with "Access denied for user" | `DB_PASSWORD` does not match the database user's password. |
 | XAMPP MySQL errors about "Aria" or crashed tables | Stop MySQL, then repair the system tables with `aria_chk -r` and `myisamchk -r` in `C:\xampp\mysql\data\mysql`. Back up `data` first. |
+| "Forecasting is not set up on the server" | Do the forecasting setup in step 3. Start the server from `backend/`, or check `FORECAST_DIR` and `FORECAST_PYTHON`. |
+| "The forecast script failed" | The server window shows the reason. A missing module means `pip install -r requirements.txt` was not run inside `forecasting/.venv`. |
+| "The forecast took too long and was stopped" | A run is limited to 3 minutes. Close other heavy programs and try again. |
+| The real forecast is near zero | Weeks without orders count as zero. Check that imported history reaches the day you started using the system. |
 | Emulator freezes or the app will not install | Device Manager > Cold Boot Now, or Wipe Data. |
 
 Plain HTTP is allowed in debug builds only. A release build needs the server behind HTTPS.

@@ -14,13 +14,14 @@
         <div id="summary" class="cards"></div>
 
         <div class="dashboard-layout">
-            <!-- Placeholder for the planned product-demand forecast -->
             <div class="forecast-panel">
-                <div class="empty-state">
-                    <p class="big">No forecast data available</p>
-                    <p class="muted">Prediction logs will appear here once generated.</p>
+                <div id="forecast-box" class="forecast-box">
+                    <div class="empty-state">
+                        <p class="muted">Loading the forecast...</p>
+                    </div>
                 </div>
                 <p class="panel-caption">Product-Demand Forecast</p>
+                <a href="forecast.html" id="forecast-link" class="btn btn-outline btn-small">Open forecast</a>
             </div>
 
             <!-- Navigation Buttons -->

@@ -529,3 +529,53 @@ a.card-stat:hover { border-color: var(--accent-blue); }
 .record-scroll-view .row .muted { margin: 2px 0; }
 
 .nav-btn { padding: 8px; text-align: center; }
+
+/* ==========================================================================
+   6. Demand forecast (forecast.html and the dashboard panel)
+   ========================================================================== */
+#results { display: flex; flex-direction: column; }
+#results .content-panel + .content-panel { margin-top: 20px; }
+.notice.warning { background-color: rgba(251, 191, 36, 0.08); border-color: var(--warning-yellow); }
+.link-button { background: none; border: none; color: var(--accent-blue); font-size: 14px; cursor: pointer; text-align: left; }
+.link-button:hover { text-decoration: underline; }
+
+.data-table th.num, .data-table td.num { text-align: right; }
+
+.forecast-panel .panel-caption { margin-bottom: 10px; }
+.forecast-box { width: 100%; }
+.forecast-box .section-title { margin-bottom: 8px; }
+.forecast-row {
+    display: grid;
+    grid-template-columns: 1fr auto 140px;
+    gap: 12px;
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 14px;
+}
+.forecast-row .muted { text-align: right; }
+
+.legend { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 13px; }
+.swatch { display: inline-block; width: 16px; height: 3px; border-radius: 2px; }
+.swatch.past { background-color: #3987e5; }
+.swatch.forecast { background-color: #d95926; }
+.swatch.range { height: 12px; background-color: rgba(217, 89, 38, 0.25); }
+
+.chart-wrap { overflow-x: auto; }
+.chart { display: block; width: 100%; min-width: 620px; height: auto; touch-action: pan-x; }
+.chart:focus { outline: 1px solid var(--border-color); }
+.chart-grid { stroke: var(--border-color); stroke-width: 1; }
+.chart-axis { fill: var(--text-secondary); font-size: 12px; }
+.chart-past { fill: none; stroke: #3987e5; stroke-width: 2; stroke-linejoin: round; }
+.chart-forecast { fill: none; stroke: #d95926; stroke-width: 2; stroke-dasharray: 6 4; stroke-linejoin: round; }
+.chart-range { fill: #d95926; fill-opacity: 0.2; }
+.chart-dot { fill: #d95926; stroke: var(--panel-bg); stroke-width: 2; }
+.chart-divider { stroke: var(--text-secondary); stroke-width: 1; stroke-dasharray: 2 4; }
+.chart-guide { stroke: var(--text-secondary); stroke-width: 1; }
+.chart-marker { fill: #3987e5; stroke: var(--panel-bg); stroke-width: 2; }
+.chart-marker.forecast { fill: #d95926; }
+.chart-tip { fill: var(--input-bg); stroke: var(--border-color); }
+.chart-tip-text { fill: var(--text-secondary); font-size: 12px; }
+.chart-tip-value { fill: var(--text-primary); font-size: 13px; font-weight: 600; }
+.chart-readout { pointer-events: none; }
+#import-help { margin: 0 0 12px; }
