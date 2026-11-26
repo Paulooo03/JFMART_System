@@ -5,40 +5,112 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - JFMART Admin</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
 </head>
-<body class="wireframe-bg">
-    <div class="board-container">
-        <h2 class="page-title">Dashboard</h2>
+<body>
+    <a class="skip-link" href="#main">Skip to the page</a>
 
-        <div id="page-error" class="error-message"></div>
-        <div id="summary" class="cards"></div>
+    <header class="masthead">
+        <div class="wrap masthead-row">
+            <p class="store">Joyce Felice MiniMart</p>
+            <nav aria-label="Admin pages">
+                <a href="dashboard.html" aria-current="page">Dashboard</a>
+                <a href="clients.html">Clients</a>
+                <a href="products.html">Products</a>
+                <a href="orders.html">Orders</a>
+                <a href="deliveries.html">Deliveries</a>
+                <a href="invoices.html">Invoices &amp; payments</a>
+                <a href="records.html">Records</a>
+            </nav>
+            <button id="logout-btn" type="button" class="btn btn-outline">Sign out</button>
+        </div>
+    </header>
 
-        <div class="dashboard-layout">
-            <div class="forecast-panel">
-                <div id="forecast-box" class="forecast-box">
-                    <div class="empty-state">
-                        <p class="muted">Loading the forecast...</p>
-                    </div>
+    <main id="main" class="wrap">
+        <div class="page-head dashboard-head">
+            <h1>Today</h1>
+            <p id="today-date" class="date"></p>
+        </div>
+
+        <div id="page-error" class="error-message" role="alert"></div>
+
+        <div id="approvals" class="approvals hidden">
+            <p id="approvals-text"></p>
+            <a href="clients.html" class="btn btn-primary">Review sign-ups</a>
+        </div>
+
+        <!-- The path of an order, from review to payment -->
+        <section class="route" aria-labelledby="route-title">
+            <div class="route-head">
+                <h2 id="route-title">Orders on the way to payment</h2>
+                <p id="route-note"></p>
+            </div>
+            <ol class="stops">
+                <li id="stop-review">
+                    <a href="orders.html?status=PENDING">
+                        <span class="node" aria-hidden="true"></span>
+                        <span class="figure">&ndash;</span>
+                        <span class="what">New orders to review</span>
+                        <span class="detail">Price requested items and confirm</span>
+                    </a>
+                </li>
+                <li id="stop-schedule">
+                    <a href="orders.html?status=CONFIRMED">
+                        <span class="node" aria-hidden="true"></span>
+                        <span class="figure">&ndash;</span>
+                        <span class="what">Need a delivery date</span>
+                        <span class="detail">Confirmed and not yet scheduled</span>
+                    </a>
+                </li>
+                <li id="stop-deliver">
+                    <a href="deliveries.html">
+                        <span class="node" aria-hidden="true"></span>
+                        <span class="figure">&ndash;</span>
+                        <span class="what">Still to deliver today</span>
+                        <span class="detail">Scheduled for today, not yet received</span>
+                    </a>
+                </li>
+                <li id="stop-collect">
+                    <a href="invoices.html">
+                        <span class="node" aria-hidden="true"></span>
+                        <span class="figure money">&ndash;</span>
+                        <span class="what">To collect</span>
+                        <span class="detail">Delivered and not fully paid</span>
+                    </a>
+                </li>
+            </ol>
+        </section>
+
+        <div class="columns">
+            <section aria-labelledby="money-title">
+                <div class="section-head">
+                    <h2 id="money-title">Who owes money</h2>
+                    <a href="invoices.html?overdue=true" class="btn btn-outline">View overdue invoices</a>
                 </div>
-                <p class="panel-caption">Product-Demand Forecast</p>
-                <a href="forecast.html" id="forecast-link" class="btn btn-outline btn-small">Open forecast</a>
-            </div>
+                <div id="money-box" aria-live="polite"><p class="waiting">Loading balances...</p></div>
+            </section>
 
-            <!-- Navigation Buttons -->
-            <div class="nav-grid">
-                <a href="clients.html" class="nav-btn">Clients</a>
-                <a href="products.html" class="nav-btn">Products</a>
-                <a href="orders.html" class="nav-btn">Orders</a>
-                <a href="deliveries.html" class="nav-btn">Deliveries</a>
-                <a href="invoices.html" class="nav-btn">Invoices &amp; payments</a>
-                <a href="records.html" class="nav-btn">Records</a>
-            </div>
+            <section aria-labelledby="deliveries-title">
+                <div class="section-head">
+                    <h2 id="deliveries-title">Today's deliveries</h2>
+                    <a href="deliveries.html" class="btn btn-outline">Manage deliveries</a>
+                </div>
+                <div id="deliveries-box" aria-live="polite"><p class="waiting">Loading deliveries...</p></div>
+            </section>
         </div>
 
-        <div class="dashboard-footer">
-            <button id="logout-btn" class="btn btn-gray">Logout</button>
-        </div>
-    </div>
+        <section class="forecast" aria-labelledby="forecast-title">
+            <div class="section-head">
+                <div>
+                    <h2 id="forecast-title">What to stock up on</h2>
+                    <p id="forecast-caption" class="caption"></p>
+                </div>
+                <a href="forecast.html" id="forecast-link" class="btn btn-outline">Open forecast</a>
+            </div>
+            <div id="forecast-box" aria-live="polite"><p class="waiting">Loading the forecast...</p></div>
+        </section>
+    </main>
+
     <script src="js/api.js"></script>
     <script src="js/ui.js"></script>
     <script src="js/dashboard.js"></script>

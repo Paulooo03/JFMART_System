@@ -127,5 +127,11 @@
         goToLogin();
     }
 
+    // Every signed-in page has the same Sign out button
+    document.addEventListener("DOMContentLoaded", () => {
+        const button = document.getElementById("logout-btn");
+        if (button) button.addEventListener("click", logout);
+    });
+
     global.JF = { api, ApiError, session, download, requireLogin, logout };
 })(window);

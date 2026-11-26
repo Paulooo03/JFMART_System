@@ -131,7 +131,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function renderProduct() {
         const series = data.series[Number(productSelect.value) || 0];
-        byId("model-line").textContent = "Model: " + series.model + (series.note ? " · " + series.note : "");
+        byId("model-line").textContent = "Model: " + series.model + (series.note ? ". " + series.note : "");
         UI.clear(byId("chart-box")).append(
             Chart.demandChart({
                 history: series.history.slice(-HISTORY_SHOWN),

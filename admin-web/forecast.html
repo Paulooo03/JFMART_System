@@ -6,14 +6,34 @@
     <title>Demand forecast - JFMART Admin</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="wireframe-bg">
-    <div class="board-container">
-        <div class="top-nav">
-            <a href="dashboard.html" class="btn btn-gray">Back</a>
+<body>
+    <a class="skip-link" href="#main">Skip to the page</a>
+
+    <header class="masthead">
+        <div class="wrap masthead-row">
+            <p class="store">Joyce Felice MiniMart</p>
+            <nav aria-label="Admin pages">
+                <a href="dashboard.html" aria-current="page">Dashboard</a>
+                <a href="clients.html">Clients</a>
+                <a href="products.html">Products</a>
+                <a href="orders.html">Orders</a>
+                <a href="deliveries.html">Deliveries</a>
+                <a href="invoices.html">Invoices &amp; payments</a>
+                <a href="records.html">Records</a>
+            </nav>
+            <button id="logout-btn" type="button" class="btn btn-outline">Sign out</button>
+        </div>
+    </header>
+
+    <main id="main" class="wrap">
+        <div class="page-head">
+            <div>
+                <h1>Demand forecast</h1>
+                <p class="page-intro">What clients are likely to order in the next four weeks.</p>
+            </div>
         </div>
 
-        <h2 class="page-title">Demand forecast</h2>
-        <div id="page-error" class="error-message"></div>
+        <div id="page-error" class="error-message" role="alert"></div>
 
         <div class="toolbar">
             <select id="source-select" class="input compact" aria-label="Data to forecast from">
@@ -43,7 +63,7 @@
 
         <div id="results" class="hidden">
             <div class="content-panel">
-                <p class="section-title">Expected demand for the next 4 weeks</p>
+                <div class="section-head"><h2>Expected demand for the next 4 weeks</h2></div>
                 <p class="panel-instruction">Quantities clients are likely to order, by week (Monday date). Choose a product to see its chart.</p>
                 <div class="table-wrap">
                     <table class="data-table">
@@ -54,6 +74,7 @@
             </div>
 
             <div class="content-panel">
+                <div class="section-head"><h2>One product over time</h2></div>
                 <div class="toolbar">
                     <label for="product-select" class="muted">Product</label>
                     <select id="product-select" class="input compact"></select>
@@ -80,7 +101,7 @@
             </div>
 
             <div class="content-panel">
-                <p class="section-title">How accurate is it?</p>
+                <div class="section-head"><h2>How accurate is it?</h2></div>
                 <p id="accuracy-summary" class="panel-instruction"></p>
                 <div class="table-wrap">
                     <table class="data-table">
@@ -100,7 +121,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </main>
     <script src="js/api.js"></script>
     <script src="js/ui.js"></script>
     <script src="js/chart.js"></script>

@@ -6,22 +6,39 @@
     <title>Product List - JFMART Admin</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="wireframe-bg">
-    <div class="board-container">
-        <div class="top-nav">
-            <a href="dashboard.html" class="btn btn-gray">Back</a>
+<body>
+    <a class="skip-link" href="#main">Skip to the page</a>
+
+    <header class="masthead">
+        <div class="wrap masthead-row">
+            <p class="store">Joyce Felice MiniMart</p>
+            <nav aria-label="Admin pages">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="clients.html">Clients</a>
+                <a href="products.html" aria-current="page">Products</a>
+                <a href="orders.html">Orders</a>
+                <a href="deliveries.html">Deliveries</a>
+                <a href="invoices.html">Invoices &amp; payments</a>
+                <a href="records.html">Records</a>
+            </nav>
+            <button id="logout-btn" type="button" class="btn btn-outline">Sign out</button>
+        </div>
+    </header>
+
+    <main id="main" class="wrap">
+        <div class="page-head">
+            <div>
+                <h1>Products</h1>
+                <p class="page-intro">Products and the prices clients see. Inactive products are hidden from clients.</p>
+            </div>
+            <button id="add-product-btn" type="button" class="btn btn-primary">Add product</button>
         </div>
 
-        <h2 class="page-title">Product list</h2>
-        <div id="page-error" class="error-message"></div>
+        <div id="page-error" class="error-message" role="alert"></div>
 
         <div class="content-panel">
-            <div class="panel-header-actions">
-                <p class="panel-instruction">Products and the prices clients see. Inactive products are hidden from clients.</p>
-                <button id="add-product-btn" class="btn btn-primary">+ Add Product</button>
-            </div>
             <div class="toolbar">
-                <input id="product-search" class="input compact" type="search" placeholder="Search products">
+                <input id="product-search" class="input compact" type="search" placeholder="Search products" aria-label="Search products">
                 <label class="check"><input id="show-inactive" type="checkbox" checked> Show inactive</label>
             </div>
 
@@ -29,9 +46,9 @@
                 <table class="data-table" id="products-table">
                     <thead>
                         <tr>
-                            <th>Product Name</th>
-                            <th class="num">Unit Price</th>
-                            <th>Preferred Unit</th>
+                            <th>Product</th>
+                            <th class="num">Unit price</th>
+                            <th>Unit</th>
                             <th>Status</th>
                             <th>Actions</th>
                         </tr>
@@ -40,7 +57,7 @@
                 </table>
             </div>
         </div>
-    </div>
+    </main>
     <script src="js/api.js"></script>
     <script src="js/ui.js"></script>
     <script src="js/products.js"></script>

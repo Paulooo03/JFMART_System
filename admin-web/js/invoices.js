@@ -145,8 +145,9 @@ document.addEventListener("DOMContentLoaded", () => {
             body: h(
                 "div",
                 null,
-                h("p", { text: (invoice.clientName || "") + " · " + (invoice.orderReference || "") }),
-                h("p", { class: "muted", text: "Amount " + money(invoice.amount) + " · Paid " + money(invoice.amountPaid) + " · Balance " + money(invoice.balance) }),
+                h("p", null, h("strong", { text: invoice.clientName || "" })),
+                h("p", { text: "Order " + (invoice.orderReference || "") }),
+                h("p", { class: "muted", text: "Amount " + money(invoice.amount) + ", paid " + money(invoice.amountPaid) + ", balance " + money(invoice.balance) }),
                 ...earlier,
                 h("div", { class: "section-title" }),
                 field("Amount paid (₱)", amount),

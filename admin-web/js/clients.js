@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function contactCell(c) {
-        return h("td", null, c.contactPerson, h("br"), h("small", { class: "muted", text: c.phoneNumber + " · " + c.email }));
+        return h("td", null, c.contactPerson, h("br"), h("small", { class: "muted", text: c.phoneNumber }), h("br"), h("small", { class: "muted", text: c.email }));
     }
 
     function paymentBadge(c) {

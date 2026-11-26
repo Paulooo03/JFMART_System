@@ -60,8 +60,8 @@ document.addEventListener("DOMContentLoaded", () => {
                         "div",
                         { class: "row" },
                         h("div", { class: "title" }, order.referenceNumber + " ", statusBadge(order.status)),
-                        h("div", { class: "muted", text: "Ordered " + UI.fmtDate(order.createdAt) + (order.deliveredAt ? " · Delivered " + UI.fmtDate(order.deliveredAt) : "") }),
-                        h("div", { text: order.items.length + " item(s) · " + money(order.totalAmount) })
+                        h("div", { class: "muted", text: "Ordered " + UI.fmtDate(order.createdAt) + (order.deliveredAt ? ", delivered " + UI.fmtDate(order.deliveredAt) : "") }),
+                        h("div", { text: order.items.length + (order.items.length === 1 ? " item, " : " items, ") + money(order.totalAmount) })
                     )
                 )
             );
@@ -74,8 +74,8 @@ document.addEventListener("DOMContentLoaded", () => {
                         "div",
                         { class: "row" },
                         h("div", { class: "title" }, (invoice.salesInvoiceNumber ? "Invoice " + invoice.salesInvoiceNumber : "No sales invoice no. yet") + " ", statusBadge(invoice.paymentStatus)),
-                        h("div", { class: "muted", text: "Order " + (invoice.orderReference || "") + " · Invoiced " + UI.fmtDate(invoice.startDate) + " · Due " + UI.fmtDate(invoice.dueDate) }),
-                        h("div", { text: "Amount " + money(invoice.amount) + " · Paid " + money(invoice.amountPaid) + " · Balance " + money(invoice.balance) }),
+                        h("div", { class: "muted", text: "Order " + (invoice.orderReference || "") + ", invoiced " + UI.fmtDate(invoice.startDate) + ", due " + UI.fmtDate(invoice.dueDate) }),
+                        h("div", { text: "Amount " + money(invoice.amount) + ", paid " + money(invoice.amountPaid) + ", balance " + money(invoice.balance) }),
                         ...invoice.payments.map((p) =>
                             h("div", { class: "muted", text: "Paid " + money(p.amountPaid) + " on " + UI.fmtDate(p.paymentDate) + " (" + p.paymentMethod + (p.referenceNumber ? ", ref. " + p.referenceNumber : "") + ")" })
                         )
