@@ -6,35 +6,63 @@
     <title>Records - JFMART Admin</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="wireframe-bg">
-    <div class="board-container">
-        <div class="top-nav">
-            <a href="dashboard.html" class="btn btn-gray">Back</a>
+<body>
+    <a class="skip-link" href="#main">Skip to the page</a>
+
+    <header class="masthead">
+        <div class="wrap masthead-row">
+            <p class="store">Joyce Felice MiniMart</p>
+            <nav aria-label="Admin pages">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="clients.html">Clients</a>
+                <a href="products.html">Products</a>
+                <a href="orders.html">Orders</a>
+                <a href="deliveries.html">Deliveries</a>
+                <a href="invoices.html">Invoices &amp; payments</a>
+                <a href="records.html" aria-current="page">Records</a>
+            </nav>
+            <button id="logout-btn" type="button" class="btn btn-outline">Sign out</button>
+        </div>
+    </header>
+
+    <main id="main" class="wrap">
+        <div class="page-head">
+            <div>
+                <h1>Records</h1>
+                <p class="page-intro">One client's orders, invoices and payments, with an Excel copy of everything.</p>
+            </div>
         </div>
 
-        <h2 class="page-title">Records</h2>
+        <div id="page-error" class="error-message" role="alert"></div>
+
+        <div class="toolbar">
+            <select id="client-select" class="input compact" aria-label="Client"></select>
+            <span class="spacer"></span>
+            <button id="export-btn" type="button" class="btn btn-primary" disabled>Export to Excel</button>
+        </div>
+
+        <div id="summary" class="cards"></div>
 
         <div class="records-dual-panel">
             <!-- Panel 1: Order History -->
             <div class="record-box">
-                <h3>Display order history</h3>
+                <h2>Order history</h2>
                 <div class="record-scroll-view" id="order-history-view">
-                    <!-- History entries rendered here -->
+                    <p class="muted">Choose a client to see their orders.</p>
                 </div>
-                <button id="export-orders-btn" class="btn btn-gray export-btn">Export</button>
             </div>
 
             <!-- Panel 2: Client Transactions -->
             <div class="record-box">
-                <h3>Display client transactions</h3>
+                <h2>Invoices and payments</h2>
                 <div class="record-scroll-view" id="client-transactions-view">
-                    <!-- Invoice and transaction entries rendered here -->
+                    <p class="muted">Choose a client to see their invoices and payments.</p>
                 </div>
-                <button id="export-transactions-btn" class="btn btn-gray export-btn">Export</button>
             </div>
         </div>
-    </div>
+    </main>
     <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
     <script src="js/records.js"></script>
 </body>
 </html>

@@ -13,3 +13,6 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Server settings with passwords, made by setup.bat (each computer has its own)
+/backend/config/

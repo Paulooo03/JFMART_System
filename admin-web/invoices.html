@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoices &amp; Payments - JFMART Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to the page</a>
+
+    <header class="masthead">
+        <div class="wrap masthead-row">
+            <p class="store">Joyce Felice MiniMart</p>
+            <nav aria-label="Admin pages">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="clients.html">Clients</a>
+                <a href="products.html">Products</a>
+                <a href="orders.html">Orders</a>
+                <a href="deliveries.html">Deliveries</a>
+                <a href="invoices.html" aria-current="page">Invoices &amp; payments</a>
+                <a href="records.html">Records</a>
+            </nav>
+            <button id="logout-btn" type="button" class="btn btn-outline">Sign out</button>
+        </div>
+    </header>
+
+    <main id="main" class="wrap">
+        <div class="page-head">
+            <div>
+                <h1>Invoices &amp; payments</h1>
+                <p class="page-intro">An invoice is created when an order is delivered and is due 30 days later. Enter the sales invoice number from your paper series, and record payments as they arrive.</p>
+            </div>
+        </div>
+
+        <div id="page-error" class="error-message" role="alert"></div>
+
+        <div class="content-panel">
+            <div class="toolbar">
+                <select id="client-filter" class="input compact" aria-label="Client"></select>
+                <select id="status-filter" class="input compact" aria-label="Payment status">
+                    <option value="">All payment statuses</option>
+                    <option value="UNPAID">Unpaid</option>
+                    <option value="PARTIALLY_PAID">Partially paid</option>
+                    <option value="PAID">Paid</option>
+                </select>
+                <label class="check"><input id="overdue-filter" type="checkbox"> Overdue only</label>
+                <span class="spacer"></span>
+                <strong id="balance-total"></strong>
+            </div>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Invoice</th>
+                            <th>Sales invoice no.</th>
+                            <th>Client and order</th>
+                            <th>Invoiced</th>
+                            <th>Due</th>
+                            <th class="num">Amount</th>
+                            <th class="num">Paid</th>
+                            <th class="num">Balance</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoices-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/invoices.js"></script>
+</body>
+</html>

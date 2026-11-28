@@ -6,38 +6,80 @@
     <title>Client List - JFMART Admin</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="wireframe-bg">
-    <div class="board-container">
-        <div class="top-nav">
-            <a href="dashboard.html" class="btn btn-gray">Back</a>
+<body>
+    <a class="skip-link" href="#main">Skip to the page</a>
+
+    <header class="masthead">
+        <div class="wrap masthead-row">
+            <p class="store">Joyce Felice MiniMart</p>
+            <nav aria-label="Admin pages">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="clients.html" aria-current="page">Clients</a>
+                <a href="products.html">Products</a>
+                <a href="orders.html">Orders</a>
+                <a href="deliveries.html">Deliveries</a>
+                <a href="invoices.html">Invoices &amp; payments</a>
+                <a href="records.html">Records</a>
+            </nav>
+            <button id="logout-btn" type="button" class="btn btn-outline">Sign out</button>
         </div>
-        
-        <h2 class="page-title">Client list</h2>
+    </header>
+
+    <main id="main" class="wrap">
+        <div class="page-head">
+            <div>
+                <h1>Clients</h1>
+                <p class="page-intro">Client details, what each one owes and when it is due.</p>
+            </div>
+            <button id="add-client-btn" type="button" class="btn btn-primary">Add client</button>
+        </div>
+
+        <div id="page-error" class="error-message" role="alert"></div>
+
+        <!-- Shown only while new sign-ups are waiting for approval -->
+        <div id="pending-panel" class="content-panel hidden">
+            <div class="section-head"><h2>Waiting for approval</h2></div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Client or hospital</th>
+                            <th>Contact</th>
+                            <th>Delivery address</th>
+                            <th>Username</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pending-body"></tbody>
+                </table>
+            </div>
+        </div>
 
         <div class="content-panel">
-            <div class="panel-header-actions">
-                <p class="panel-instruction">Display client list, client details, and payment deadline</p>
-                <button id="add-client-btn" class="btn btn-primary">+ Add New Client</button>
+            <div class="toolbar">
+                <input id="client-search" class="input compact" type="search" placeholder="Search clients" aria-label="Search clients">
             </div>
-            
-            <table class="data-table" id="clients-table">
-                <thead>
-                    <tr>
-                        <th>Client / Hospital Name</th>
-                        <th>Contact Info</th>
-                        <th>Delivery Address</th>
-                        <th>Outstanding Balance</th>
-                        <th>30-Day Payment Status</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody id="clients-list-body">
-                    <!-- Dynamic client data loaded via JS -->
-                </tbody>
-            </table>
+
+            <div class="table-wrap">
+                <table class="data-table" id="clients-table">
+                    <thead>
+                        <tr>
+                            <th>Client or hospital</th>
+                            <th>Contact</th>
+                            <th>Delivery address</th>
+                            <th class="num">Owes</th>
+                            <th>Payment due</th>
+                            <th>Account</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clients-list-body"></tbody>
+                </table>
+            </div>
         </div>
-    </div>
+    </main>
     <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
     <script src="js/clients.js"></script>
 </body>
 </html>

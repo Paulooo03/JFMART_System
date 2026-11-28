@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demand forecast - JFMART Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to the page</a>
+
+    <header class="masthead">
+        <div class="wrap masthead-row">
+            <p class="store">Joyce Felice MiniMart</p>
+            <nav aria-label="Admin pages">
+                <a href="dashboard.html" aria-current="page">Dashboard</a>
+                <a href="clients.html">Clients</a>
+                <a href="products.html">Products</a>
+                <a href="orders.html">Orders</a>
+                <a href="deliveries.html">Deliveries</a>
+                <a href="invoices.html">Invoices &amp; payments</a>
+                <a href="records.html">Records</a>
+            </nav>
+            <button id="logout-btn" type="button" class="btn btn-outline">Sign out</button>
+        </div>
+    </header>
+
+    <main id="main" class="wrap">
+        <div class="page-head">
+            <div>
+                <h1>Demand forecast</h1>
+                <p class="page-intro">What clients are likely to order in the next four weeks.</p>
+            </div>
+        </div>
+
+        <div id="page-error" class="error-message" role="alert"></div>
+
+        <div class="toolbar">
+            <select id="source-select" class="input compact" aria-label="Data to forecast from">
+                <option value="SAMPLE">Sample data</option>
+                <option value="REAL">Real orders</option>
+            </select>
+            <span class="spacer"></span>
+            <button id="sample-btn" type="button" class="btn btn-outline btn-small">Load sample data</button>
+            <button id="import-btn" type="button" class="btn btn-outline btn-small hidden">Import history</button>
+            <button id="remove-btn" type="button" class="btn btn-outline btn-small hidden">Remove imported history</button>
+            <input id="import-file" type="file" accept=".csv,text/csv" class="hidden" aria-label="History file to import">
+            <button id="run-btn" type="button" class="btn btn-primary btn-small">Update forecast</button>
+            <button id="csv-btn" type="button" class="btn btn-outline btn-small" disabled>Download CSV</button>
+        </div>
+
+        <div id="synthetic-notice" class="notice warning hidden">
+            <strong>Based on synthetic sample data.</strong>
+            These products and quantities are invented to demonstrate the feature. They are not the store's sales.
+        </div>
+        <p id="import-help" class="muted hidden">
+            To add past sales, import a CSV file with the columns date, product, unit and quantity.
+            Include everything up to the day you started using this system: a week without sales counts as zero.
+        </p>
+        <p id="status-line" class="muted" role="status"></p>
+
+        <div id="empty-box" class="content-panel hidden"></div>
+
+        <div id="results" class="hidden">
+            <div class="content-panel">
+                <div class="section-head"><h2>Expected demand for the next 4 weeks</h2></div>
+                <p class="panel-instruction">Quantities clients are likely to order, by week (Monday date). Choose a product to see its chart.</p>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr id="ahead-head"></tr></thead>
+                        <tbody id="ahead-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-panel">
+                <div class="section-head"><h2>One product over time</h2></div>
+                <div class="toolbar">
+                    <label for="product-select" class="muted">Product</label>
+                    <select id="product-select" class="input compact"></select>
+                    <span class="spacer"></span>
+                    <span class="legend"><span class="swatch past"></span>Ordered</span>
+                    <span class="legend"><span class="swatch forecast"></span>Forecast</span>
+                    <span class="legend"><span class="swatch range"></span>Likely range (80%)</span>
+                </div>
+                <p id="model-line" class="muted"></p>
+                <div id="chart-box" class="chart-wrap"></div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Week of</th>
+                                <th class="num">Forecast</th>
+                                <th class="num">Low</th>
+                                <th class="num">High</th>
+                            </tr>
+                        </thead>
+                        <tbody id="detail-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-panel">
+                <div class="section-head"><h2>How accurate is it?</h2></div>
+                <p id="accuracy-summary" class="panel-instruction"></p>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Model</th>
+                                <th class="num">ARIMA error %</th>
+                                <th class="num">Average error %</th>
+                                <th class="num">ARIMA MAE</th>
+                                <th class="num">Average MAE</th>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+                        <tbody id="accuracy-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/chart.js"></script>
+    <script src="js/forecast.js"></script>
+</body>
+</html>
