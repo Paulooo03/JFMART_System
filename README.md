@@ -36,9 +36,28 @@ Open the **project root** in Android Studio. It builds the app. Wait for the Gra
 
 The server is a separate Gradle build in `backend/`. You run it from a terminal, so you do not need to open it in the IDE.
 
-## 2. Create the database (once)
+## 2. Set up this computer (once)
 
-Start MySQL (XAMPP Control Panel > Start next to MySQL), then:
+1. Start MySQL (XAMPP Control Panel > Start next to MySQL).
+2. In File Explorer, open the project folder and double-click **`setup.bat`**.
+3. Answer its questions: choose passwords for the `admin` and `courier` accounts (only asked if they do not exist yet).
+
+It creates the database and its user if they are missing, and saves the server's settings in `backend/config/application.properties`. If the database user already exists (you set it up by hand earlier), it asks for that password once. It also offers to set up forecasting if Python is installed. It never deletes data.
+
+The settings file holds passwords. Git ignores it; **do not share or upload it**. Each person runs `setup.bat` on their own computer.
+
+## 3. Run the server
+
+Start MySQL, then double-click **`start-server.bat`** and keep its window open. Nothing needs to be typed.
+
+- It is ready when you see `Started JfMartApplicationKt`. The progress bar staying at about 85% is normal.
+- If an emulator is already running, the script connects it to the server.
+- To stop the server, press Ctrl+C or close the window.
+- Changing a password in the settings file does not change an `admin` or `courier` account that already exists.
+
+## Setting up by hand (only if the scripts do not work)
+
+Create the database once:
 
 ```powershell
 C:\xampp\mysql\bin\mysql.exe -u root
@@ -52,9 +71,7 @@ FLUSH PRIVILEGES;
 
 The tables are created automatically when the server starts (Flyway migrations in `backend/src/main/resources/db/migration`).
 
-## 3. Run the server
-
-Use one PowerShell window and keep it open. The variables only last for that window.
+Then run the server from one PowerShell window and keep it open. These variables only last for that window.
 
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
@@ -70,9 +87,9 @@ cd backend
 - The admin and courier accounts (`admin` and `courier`) are created on the first start from the two passwords above. Changing the variables later does not change those passwords.
 - A new `JWT_SECRET` on every start signs everyone out, which is fine for development.
 
-### Set up forecasting (once)
+### Set up forecasting by hand
 
-From the project root:
+`setup.bat` does this for you. To do it yourself, from the project root:
 
 ```powershell
 cd forecasting
@@ -123,7 +140,7 @@ The server finds this folder by itself when started from `backend/`. Only if you
 
 ## The admin website
 
-Start the server (step 3), then open <http://localhost:8080> in a browser. Sign in with the username `admin` and the `ADMIN_PASSWORD` you set. The pages are in `admin-web/` and the server copies them in when it starts, so **restart the server after changing anything in that folder**.
+Start the server (step 3), then open <http://localhost:8080> in a browser. Sign in with the username `admin` and the admin password you chose during setup. The pages are in `admin-web/` and the server copies them in when it starts, so **restart the server after changing anything in that folder**.
 
 | Page | What the admin does there |
 |---|---|
@@ -168,15 +185,17 @@ Notes:
 | Problem | Fix |
 |---|---|
 | Admin site shows no data or sends you back to the login page | The token expired (it lasts 12 hours) or the server was restarted. Sign in again. If pages look old after you edited `admin-web/`, restart the server and press Ctrl+F5. |
-| Admin login says the password is wrong | The admin account was created on your first start and later changes to `ADMIN_PASSWORD` are ignored. To reset it on your own machine: in the MySQL prompt run `USE jf_mart_db; DELETE FROM users WHERE role = 'ROLE_ADMIN';`, then start the server with the new `ADMIN_PASSWORD` and it creates the account again. Do the same with `ROLE_DELIVERY` for the courier. |
+| Admin login says the password is wrong | The admin account was created on your first start and later changes to the saved password (or `ADMIN_PASSWORD`) are ignored. To reset it on your own machine: in the MySQL prompt run `USE jf_mart_db; DELETE FROM users WHERE role = 'ROLE_ADMIN';`, run `setup.bat`, answer `y` and choose the new password, then start the server and it creates the account again. Do the same with `ROLE_DELIVERY` for the courier. |
 | Admin site looks unstyled or cramped after pulling changes | Restart the server, then press Ctrl+F5 in the browser. |
 | App says "Can't reach the server" | Is the server running? Run the `adb reverse` command again. Check `jfmartApiUrl`. In Logcat, search `JFMartApi` for the exact cause. |
 | `bootRun` says "JAVA_HOME is not set" | Set `$env:JAVA_HOME` in the same window. |
 | `Task 'bootRun' not found` | You are in the project root. Run `cd backend` first. |
 | Server fails with "Connection refused" | MySQL is not running. Start it in XAMPP. |
-| Server fails with "Access denied for user" | `DB_PASSWORD` does not match the database user's password. |
+| Server fails with "Access denied for user" | The saved password (or `DB_PASSWORD`) does not match the database user's password. Run `setup.bat` again and answer `y` to replace the settings. |
+| The database user's password is forgotten | In the MySQL prompt run `ALTER USER 'jfmart_app_user'@'localhost' IDENTIFIED BY '<new-password>';`, then run `setup.bat` and type the new one. |
+| `setup.bat` or `start-server.bat` closes or shows an error | Read the red message. Windows may warn about a downloaded script: check it came from this project before allowing it. |
 | XAMPP MySQL errors about "Aria" or crashed tables | Stop MySQL, then repair the system tables with `aria_chk -r` and `myisamchk -r` in `C:\xampp\mysql\data\mysql`. Back up `data` first. |
-| "Forecasting is not set up on the server" | Do the forecasting setup in step 3. Start the server from `backend/`, or check `FORECAST_DIR` and `FORECAST_PYTHON`. |
+| "Forecasting is not set up on the server" | Run `setup.bat`, or do the forecasting setup by hand. Start the server from `backend/`, or check `FORECAST_DIR` and `FORECAST_PYTHON`. |
 | "The forecast script failed" | The server window shows the reason. A missing module means `pip install -r requirements.txt` was not run inside `forecasting/.venv`. |
 | "The forecast took too long and was stopped" | A run is limited to 3 minutes. Close other heavy programs and try again. |
 | The real forecast is near zero | Weeks without orders count as zero. Check that imported history reaches the day you started using the system. |
