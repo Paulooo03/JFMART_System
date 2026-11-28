@@ -8,7 +8,7 @@
     justify-content: space-between;
     gap: 12px;
     background: var(--wait-bg);
-    border-radius: 10px;
+    border-radius: 18px;
     padding: 12px 20px;
     margin-bottom: 16px;
     color: var(--wait);
@@ -17,11 +17,25 @@
 .date { color: var(--muted); font-size: 17px; }
 .dashboard-head { justify-content: flex-start; align-items: baseline; }
 
-/* ---------- the route: one line, four stops ---------- */
-.route { background: var(--band); color: var(--paper); border-radius: 14px; padding: 28px 32px 24px; }
-.route a:focus-visible { outline-color: var(--paper); }
-.route-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; margin-bottom: 22px; }
-.route-head p { color: var(--band-soft); }
+/* ---------- the route: one line, four stops, on a solid orange block ---------- */
+.route { position: relative; background: var(--orange); border-radius: 22px; padding: 26px 32px 24px; }
+.route a:focus-visible { outline-color: var(--ink); }
+.route-head { margin-bottom: 22px; padding-right: 200px; }
+.route-head h2 { color: var(--on-orange); font-size: 40px; }
+.route-head p { font-weight: 600; }
+
+/* the notch cut out of the block's corner, with its own button */
+.notch { position: absolute; top: -1px; right: -1px; background: var(--ground); padding: 1px 1px 12px 12px; border-bottom-left-radius: 22px; }
+.notch::before, .notch::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background: radial-gradient(circle at 0 100%, transparent 21.5px, var(--ground) 22px);
+}
+.notch::before { top: 0; right: 100%; }
+.notch::after { top: 100%; right: 0; }
+.notch .btn { min-height: 48px; padding: 0 28px; }
 
 .stops { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr) 1.35fr; }
 .stops li { position: relative; }
@@ -33,7 +47,7 @@
     right: -8px;
     top: 16px;
     height: 3px;
-    background: var(--band-line);
+    background: var(--on-orange);
     transform-origin: left;
     animation: draw 0.5s ease-out both;
 }
@@ -46,12 +60,12 @@
     flex-direction: column;
     height: 100%;
     padding: 8px 16px 12px 8px;
-    border-radius: 10px;
-    color: var(--paper);
+    border-radius: 16px;
+    color: var(--ink);
     text-decoration: none;
     transition: background-color 0.15s;
 }
-.stops a:hover { background: rgba(255, 255, 255, 0.08); }
+.stops a:hover { background: rgba(255, 253, 246, 0.2); }
 .stops a:hover .what { text-decoration: underline; text-underline-offset: 4px; }
 
 .node {
@@ -60,18 +74,17 @@
     width: 19px;
     height: 19px;
     border-radius: 50%;
-    border: 3px solid var(--band-line);
-    background: var(--band);
+    border: 3px solid var(--on-orange);
+    background: var(--orange);
 }
-.stops .busy .node { background: var(--paper); border-color: var(--paper); box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.18); }
-.stops .late .node { background: var(--due-on-band); border-color: var(--due-on-band); box-shadow: 0 0 0 5px rgba(255, 208, 201, 0.22); }
+.stops .busy .node { background: var(--on-orange); box-shadow: 0 0 0 5px rgba(255, 253, 246, 0.35); }
+.stops .late .node { background: var(--due); box-shadow: 0 0 0 4px var(--on-orange); }
 
-.figure { font-family: var(--sign); font-size: 64px; line-height: 1; margin-top: 18px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.figure.money { font-size: 48px; line-height: 64px; }
-.stops li:not(.busy):not(.late) .figure { color: var(--band-soft); }
-.what { font-size: 17px; font-weight: 600; margin-top: 8px; }
-.detail { color: var(--band-soft); font-size: 14px; }
-.stops .late .detail { color: var(--due-on-band); font-weight: 600; }
+.figure { font-family: var(--sign); color: var(--on-orange); font-size: 84px; line-height: 1; margin-top: 16px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.figure.money { font-size: 60px; line-height: 84px; }
+.what { font-size: 17px; font-weight: 700; margin-top: 4px; }
+.detail { font-size: 14px; font-weight: 500; }
+.stops .late .detail { align-self: flex-start; background: var(--paper); color: var(--due); font-weight: 700; border-radius: 14px; padding: 4px 12px; margin-top: 6px; }
 
 /* ---------- sections ---------- */
 .columns { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; margin-top: 48px; align-items: start; }
@@ -84,16 +97,17 @@
 /* ---------- money ---------- */
 .split { padding: 16px 0 8px; }
 .split svg { display: block; width: 100%; height: 12px; border-radius: 6px; }
-.split .not-due { fill: var(--line); }
+.split .not-due { fill: var(--orange-soft); }
 .split .over { fill: var(--due); }
 .split-key { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 8px; font-size: 14px; }
 .split-key .over-text { color: var(--due); font-weight: 600; }
 .split-key span:last-child { color: var(--muted); }
 
-table { width: 100%; border-collapse: collapse; }
-th, td { text-align: left; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-th:last-child, td:last-child { padding-right: 0; }
-th { color: var(--muted); font-size: 13px; font-weight: 600; }
+table { width: 100%; }
+table { background: var(--paper); border: 1px solid var(--orange); border-radius: 16px; border-collapse: separate; border-spacing: 0; overflow: hidden; }
+tbody tr:last-child td { border-bottom: 0; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px dotted var(--orange); vertical-align: top; }
+th { background: var(--orange); color: var(--ink); font-size: 13px; font-weight: 700; border-bottom: 0; padding-top: 9px; padding-bottom: 9px; }
 th.num, td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 td .name { display: block; font-weight: 600; overflow-wrap: anywhere; }
 td .sub { display: block; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
@@ -103,7 +117,8 @@ td .sub.over-text, .over-text { color: var(--due); }
 
 /* ---------- forecast ---------- */
 .forecast { margin-top: 48px; }
-.demand { list-style: none; }
+.demand { list-style: none; background: var(--paper); border: 1px solid var(--orange); border-radius: 16px; padding: 0 18px; }
+.demand li:last-child { border-bottom: 0; }
 .demand li {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 180px 150px 190px;
@@ -113,30 +128,34 @@ td .sub.over-text, .over-text { color: var(--due); }
     border-bottom: 1px solid var(--line);
 }
 .demand .name { font-weight: 600; overflow-wrap: anywhere; }
-.demand .quantity { font-family: var(--sign); font-size: 20px; text-align: right; font-variant-numeric: tabular-nums; }
+.demand .quantity { font-family: var(--sign); font-size: 28px; text-align: right; font-variant-numeric: tabular-nums; }
 .demand .change { color: var(--muted); font-size: 14px; text-align: right; }
 .spark { display: block; width: 180px; height: 36px; }
 .spark polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.spark .past { stroke: #7D8F88; }
-.spark .ahead { stroke: var(--green); stroke-dasharray: 4 4; }
-.spark circle { fill: var(--green); }
+.spark .past { stroke: var(--past); }
+.spark .ahead { stroke: var(--orange-deep); stroke-dasharray: 4 4; }
+.spark circle { fill: var(--orange-deep); }
 
 /* ---------- narrower screens ---------- */
 @media (max-width: 1020px) {
     .columns { grid-template-columns: 1fr; gap: 40px; }
-    .figure { font-size: 52px; }
-    .figure.money { font-size: 34px; }
+    .figure { font-size: 68px; }
+    .figure.money { font-size: 44px; }
 }
 
 @media (max-width: 720px) {
     .route { padding: 20px 16px 12px; }
+    .route-head { padding-right: 0; }
+    .notch { position: static; background: none; padding: 0 0 16px; }
+    .notch::before, .notch::after { display: none; }
+    .notch .btn { background: var(--paper); }
 
     /* the route turns downwards */
     .stops { grid-template-columns: 1fr; }
     .stops li:not(:last-child)::after { left: 16px; right: auto; top: 30px; bottom: -14px; width: 3px; height: auto; animation: none; }
     .stops a { display: grid; grid-template-columns: 19px minmax(0, 1fr); column-gap: 16px; padding: 12px 8px; }
     .node { grid-row: 1 / span 3; margin-top: 4px; }
-    .figure, .figure.money { grid-column: 2; margin-top: 0; font-size: 36px; line-height: 1.1; }
+    .figure, .figure.money { grid-column: 2; margin-top: 0; font-size: 48px; line-height: 1.05; }
     .what, .detail { grid-column: 2; margin-top: 0; }
 
     .demand li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
