@@ -12,6 +12,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const statusFilter = document.getElementById("status-filter");
     const dateFilter = document.getElementById("date-filter");
     let deliveries = [];
+    let failed = new Map(); // order id -> failed last attempt, for orders still waiting for a new date
+
+    function schedule(orderId, referenceNumber, verb) {
+        askDate(verb + " " + referenceNumber, UI.today(), (date) => JF.api.post("/admin/orders/" + orderId + "/delivery", { scheduledDate: date }), "Delivery scheduled.");
+    }
 
     async function load() {
         try {
@@ -19,7 +24,19 @@ document.addEventListener("DOMContentLoaded", () => {
             deliveries = all;
             errorBox.textContent = "";
             const busy = new Set(all.filter((d) => ACTIVE.includes(d.status)).map((d) => d.orderId));
-            renderWaiting(confirmed.filter((o) => !busy.has(o.id)));
+            const waiting = confirmed.filter((o) => !busy.has(o.id));
+            // The newest attempt of each order; a higher id is a later attempt
+            const latest = new Map();
+            for (const d of all) {
+                if (!latest.has(d.orderId) || d.id > latest.get(d.orderId).id) latest.set(d.orderId, d);
+            }
+            failed = new Map(
+                waiting
+                    .map((o) => latest.get(o.id))
+                    .filter((d) => d && d.status === "UNSUCCESSFUL")
+                    .map((d) => [d.orderId, d])
+            );
+            renderWaiting(waiting);
             renderDeliveries();
         } catch (error) {
             UI.showError(errorBox, error);
@@ -33,13 +50,34 @@ document.addEventListener("DOMContentLoaded", () => {
                 h(
                     "tr",
                     null,
-                    h("td", null, h("strong", { text: order.referenceNumber })),
+                    h(
+                        "td",
+                        null,
+                        h("strong", { text: order.referenceNumber }),
+                        failed.has(order.id) ? h("div", { class: "danger-text", text: failureNote(failed.get(order.id)) }) : null
+                    ),
                     h("td", { text: order.clientName || "—" }),
                     h("td", { text: order.items.map((i) => i.quantity + " × " + i.name).join(", ") }),
-                    h("td", null, button("Schedule", () => askDate("Schedule " + order.referenceNumber, UI.today(), (date) => JF.api.post("/admin/orders/" + order.id + "/delivery", { scheduledDate: date }), "Delivery scheduled."), "btn-primary"))
+                    h("td", null, button("Schedule", () => schedule(order.id, order.referenceNumber, "Schedule"), "btn-primary"))
                 )
             )
         );
+    }
+
+    function failureNote(delivery) {
+        const reason = delivery.unsuccessfulReason ? ": " + delivery.unsuccessfulReason : "";
+        return "Failed on " + UI.fmtDate(delivery.scheduledDate) + reason;
+    }
+
+    function rowAction(d) {
+        if (d.status === "ASSIGNED") {
+            return button("Reschedule", () => askDate("Reschedule " + d.referenceNumber, d.scheduledDate, (date) => JF.api.put("/admin/deliveries/" + d.id + "/schedule", { scheduledDate: date }), "Delivery rescheduled."));
+        }
+        // Only the latest failed attempt, and only while the order still needs a date
+        if (failed.get(d.orderId)?.id === d.id) {
+            return button("Schedule again", () => schedule(d.orderId, d.referenceNumber, "Schedule again"), "btn-primary");
+        }
+        return null;
     }
 
     function renderDeliveries() {
@@ -67,13 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         d.deliveredAt ? h("div", { class: "success-text", text: "Delivered " + UI.fmtDateTime(d.deliveredAt) }) : null,
                         d.unsuccessfulReason ? h("div", { class: "danger-text", text: d.unsuccessfulReason }) : null
                     ),
-                    h(
-                        "td",
-                        null,
-                        d.status === "ASSIGNED"
-                            ? button("Reschedule", () => askDate("Reschedule " + d.referenceNumber, d.scheduledDate, (date) => JF.api.put("/admin/deliveries/" + d.id + "/schedule", { scheduledDate: date }), "Delivery rescheduled."))
-                            : null
-                    )
+                    h("td", null, rowAction(d))
                 )
             )
         );
