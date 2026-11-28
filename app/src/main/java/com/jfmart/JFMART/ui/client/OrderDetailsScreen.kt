@@ -98,6 +98,7 @@ private val timeline = listOf("PENDING", "CONFIRMED", "PREPARING", "OUT_FOR_DELI
 fun OrderDetailsScreen(orderId: Long, onBack: () -> Unit, viewModel: OrderDetailViewModel = viewModel()) {
     var confirmCancel by rememberSaveable { mutableStateOf(false) }
     var typeCode by rememberSaveable { mutableStateOf(false) }
+    var askCamera by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(orderId) { viewModel.load(orderId) }
 
     // The scanner screen asks for the camera permission itself and returns the QR text
@@ -154,7 +155,7 @@ fun OrderDetailsScreen(orderId: Long, onBack: () -> Unit, viewModel: OrderDetail
                     deliveries = detail.deliveries,
                     confirming = viewModel.confirming,
                     confirmError = viewModel.confirmError,
-                    onScan = { startScan() },
+                    onScan = { askCamera = true },
                     onTypeCode = { typeCode = true }
                 )
 
@@ -168,6 +169,17 @@ fun OrderDetailsScreen(orderId: Long, onBack: () -> Unit, viewModel: OrderDetail
                 }
             }
         }
+    }
+
+    // Asked every time, before the camera opens. Android's own permission prompt still follows on first use.
+    if (askCamera) {
+        AlertDialog(
+            onDismissRequest = { askCamera = false },
+            title = { Text("Use your camera?") },
+            text = { Text("JF MiniMart will open your camera to scan the courier's QR code and confirm this delivery.") },
+            confirmButton = { TextButton(onClick = { askCamera = false; startScan() }) { Text("Yes") } },
+            dismissButton = { TextButton(onClick = { askCamera = false }) { Text("Cancel") } }
+        )
     }
 
     if (typeCode) {
